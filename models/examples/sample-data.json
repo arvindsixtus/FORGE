@@ -1,0 +1,243 @@
+﻿{
+  "patients": [
+    {
+      "patientId": "P1001",
+      "memberId": "M334455",
+      "firstName": "Ava",
+      "lastName": "Turner",
+      "dateOfBirth": "1968-10-11",
+      "gender": "female",
+      "active": true,
+      "primaryCareProviderId": "PRV901",
+      "payerId": "PAY001",
+      "planId": "PLN-HMO-2026",
+      "tags": ["diabetes", "high_risk"]
+    },
+    {
+      "patientId": "P1002",
+      "memberId": "M778899",
+      "firstName": "James",
+      "lastName": "Reed",
+      "dateOfBirth": "1957-02-03",
+      "gender": "male",
+      "active": true,
+      "primaryCareProviderId": "PRV902",
+      "payerId": "PAY001",
+      "planId": "PLN-PPO-2026",
+      "tags": ["hypertension"]
+    },
+    {
+      "patientId": "P1003",
+      "memberId": "M991122",
+      "firstName": "Mary",
+      "lastName": "Cole",
+      "dateOfBirth": "1944-07-22",
+      "gender": "female",
+      "active": false,
+      "primaryCareProviderId": "PRV903",
+      "payerId": "PAY002",
+      "planId": "PLN-HMO-2026",
+      "tags": ["copd", "fall_risk"]
+    },
+    {
+      "patientId": "P1004",
+      "memberId": "M556677",
+      "firstName": "Noah",
+      "lastName": "Cross",
+      "dateOfBirth": "1990-05-30",
+      "gender": "male",
+      "active": true,
+      "primaryCareProviderId": "PRV904",
+      "payerId": "PAY003",
+      "planId": "PLN-EPO-2026",
+      "tags": ["preventive_due"]
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "C90001",
+      "patientId": "P1001",
+      "claimType": "medical",
+      "claimStatus": "paid",
+      "serviceStartDate": "2026-01-15",
+      "serviceEndDate": "2026-01-15",
+      "diagnosisCodes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "E11.9",
+          "description": "Type 2 diabetes mellitus without complications",
+          "primary": true
+        }
+      ],
+      "serviceLines": [
+        {
+          "lineNumber": 1,
+          "procedureCode": {
+            "system": "CPT",
+            "code": "83036",
+            "description": "Hemoglobin; glycosylated (A1C)"
+          },
+          "quantity": 1,
+          "billedAmount": 45,
+          "allowedAmount": 30,
+          "paidAmount": 30,
+          "diagnosisPointers": [1]
+        }
+      ],
+      "totalBilledAmount": 45,
+      "totalAllowedAmount": 30,
+      "totalPaidAmount": 30
+    },
+    {
+      "claimId": "C90002",
+      "patientId": "P1002",
+      "claimType": "medical",
+      "claimStatus": "denied",
+      "serviceStartDate": "2026-02-06",
+      "serviceEndDate": "2026-02-06",
+      "diagnosisCodes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "I10",
+          "description": "Essential (primary) hypertension",
+          "primary": true
+        }
+      ],
+      "serviceLines": [
+        {
+          "lineNumber": 1,
+          "procedureCode": {
+            "system": "CPT",
+            "code": "99213",
+            "description": "Office or other outpatient visit"
+          },
+          "quantity": 1,
+          "billedAmount": 120,
+          "allowedAmount": 0,
+          "paidAmount": 0,
+          "diagnosisPointers": [1]
+        }
+      ],
+      "totalBilledAmount": 120,
+      "totalAllowedAmount": 0,
+      "totalPaidAmount": 0
+    },
+    {
+      "claimId": "C90003",
+      "patientId": "P1003",
+      "claimType": "pharmacy",
+      "claimStatus": "paid",
+      "serviceStartDate": "2026-02-18",
+      "serviceEndDate": "2026-02-18",
+      "diagnosisCodes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "J44.9",
+          "description": "Chronic obstructive pulmonary disease, unspecified",
+          "primary": true
+        }
+      ],
+      "serviceLines": [
+        {
+          "lineNumber": 1,
+          "quantity": 30,
+          "billedAmount": 80,
+          "allowedAmount": 62,
+          "paidAmount": 62,
+          "diagnosisPointers": [1]
+        }
+      ],
+      "totalBilledAmount": 80,
+      "totalAllowedAmount": 62,
+      "totalPaidAmount": 62
+    },
+    {
+      "claimId": "C90004",
+      "patientId": "P1004",
+      "claimType": "medical",
+      "claimStatus": "submitted",
+      "serviceStartDate": "2026-03-01",
+      "serviceEndDate": "2026-03-01",
+      "diagnosisCodes": [
+        {
+          "system": "ICD-10-CM",
+          "code": "Z00.00",
+          "description": "Encounter for general adult medical examination",
+          "primary": true
+        }
+      ],
+      "serviceLines": [
+        {
+          "lineNumber": 1,
+          "procedureCode": {
+            "system": "CPT",
+            "code": "99396",
+            "description": "Periodic comprehensive preventive medicine reevaluation"
+          },
+          "quantity": 1,
+          "billedAmount": 180,
+          "allowedAmount": 0,
+          "paidAmount": 0,
+          "diagnosisPointers": [1]
+        }
+      ],
+      "totalBilledAmount": 180,
+      "totalAllowedAmount": 0,
+      "totalPaidAmount": 0
+    }
+  ],
+  "drugs": [
+    {
+      "drugId": "D5001",
+      "codeSystem": "NDC",
+      "code": "00093-7424-56",
+      "genericName": "metformin",
+      "brandName": "Glucophage",
+      "therapeuticClass": "Biguanide",
+      "route": "oral",
+      "strength": "500 mg",
+      "form": "tablet",
+      "maintenanceDrug": true,
+      "controlledSubstanceSchedule": "none"
+    },
+    {
+      "drugId": "D5002",
+      "codeSystem": "RxNorm",
+      "code": "617314",
+      "genericName": "atorvastatin",
+      "brandName": "Lipitor",
+      "therapeuticClass": "HMG-CoA Reductase Inhibitor",
+      "route": "oral",
+      "strength": "20 mg",
+      "form": "tablet",
+      "maintenanceDrug": true,
+      "controlledSubstanceSchedule": "none"
+    },
+    {
+      "drugId": "D5003",
+      "codeSystem": "NDC",
+      "code": "00054-4187-25",
+      "genericName": "amoxicillin",
+      "brandName": "Amoxil",
+      "therapeuticClass": "Penicillin",
+      "route": "oral",
+      "strength": "500 mg",
+      "form": "capsule",
+      "maintenanceDrug": false,
+      "controlledSubstanceSchedule": "none"
+    },
+    {
+      "drugId": "D5004",
+      "codeSystem": "NDC",
+      "code": "00555-9012-02",
+      "genericName": "alprazolam",
+      "brandName": "Xanax",
+      "therapeuticClass": "Anxiolytic",
+      "route": "oral",
+      "strength": "0.5 mg",
+      "form": "tablet",
+      "maintenanceDrug": false,
+      "controlledSubstanceSchedule": "IV"
+    }
+  ]
+}

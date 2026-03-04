@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORGE - Data Models and Rule Sets</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">FORGE</p>
+        <h1>Framework for Opportunity Rules Governance and Execution</h1>
+        <p class="subtitle" id="pageSubtitle">Step 1: Define and maintain data models used for clinical rules.</p>
+      </div>
+      <div class="top-actions">
+        <button id="resetBtn" class="ghost-btn" type="button">Reset Defaults</button>
+      </div>
+    </header>
+
+    <nav class="step-tabs" aria-label="Steps">
+      <button class="step-tab active" data-step="step1" type="button">Step 1: Data Models</button>
+      <button class="step-tab" data-step="step2" type="button">Step 2: Rule Sets</button>
+    </nav>
+
+    <main>
+      <section id="step1View" class="step-view active">
+        <div class="workspace">
+          <aside class="model-nav" aria-label="Data models">
+            <button class="model-tab active" data-model="PatientInfo" type="button">Patient Info</button>
+            <button class="model-tab" data-model="ClaimInfo" type="button">Claims Info</button>
+            <button class="model-tab" data-model="DrugInfo" type="button">Drug Info</button>
+          </aside>
+
+          <section class="model-panel">
+            <div class="panel-head">
+              <div>
+                <h2 id="modelTitle">PatientInfo</h2>
+                <p id="modelDescription" class="muted"></p>
+              </div>
+              <button id="exportBtn" class="ghost-btn" type="button">Export JSON</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="fieldsTableBody"></tbody>
+              </table>
+            </div>
+
+            <form id="addFieldForm" class="add-form">
+              <h3>Add Field</h3>
+              <div class="form-grid">
+                <label>
+                  Field name
+                  <input id="newFieldName" name="fieldName" required placeholder="exampleField" />
+                </label>
+                <label>
+                  Type
+                  <select id="newFieldType" name="fieldType" required>
+                    <option value="string">string</option>
+                    <option value="number">number</option>
+                    <option value="boolean">boolean</option>
+                    <option value="date">date</option>
+                    <option value="array<string>">array&lt;string&gt;</option>
+                    <option value="array<number>">array&lt;number&gt;</option>
+                    <option value="object">object</option>
+                  </select>
+                </label>
+                <label class="checkbox-wrap">
+                  <input id="newFieldRequired" name="fieldRequired" type="checkbox" />
+                  Required
+                </label>
+                <label class="full">
+                  Description
+                  <input id="newFieldDescription" name="fieldDescription" placeholder="What this field is used for" />
+                </label>
+              </div>
+              <button class="primary-btn" type="submit">Add Field</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="step2View" class="step-view">
+        <div class="rule-layout">
+          <aside class="rules-list-panel">
+            <div class="panel-head compact">
+              <h2>Saved Rule Sets</h2>
+            </div>
+            <div id="rulesList" class="rules-list"></div>
+          </aside>
+
+          <section class="rule-builder-panel">
+            <div class="panel-head compact">
+              <div>
+                <h2>Rule Set Builder</h2>
+                <p class="muted">Use model fields to define conditions and identify matching records.</p>
+              </div>
+            </div>
+
+            <form id="ruleForm" class="rule-form">
+              <div class="rule-grid">
+                <label>
+                  Rule set name
+                  <input id="ruleName" name="ruleName" required placeholder="Patients Age > 65" />
+                </label>
+                <label>
+                  Data model
+                  <select id="ruleModel" name="ruleModel">
+                    <option value="PatientInfo">PatientInfo</option>
+                    <option value="ClaimInfo">ClaimInfo</option>
+                    <option value="DrugInfo">DrugInfo</option>
+                  </select>
+                </label>
+                <label>
+                  Match logic
+                  <select id="ruleLogic" name="ruleLogic">
+                    <option value="all">All conditions (AND)</option>
+                    <option value="any">Any condition (OR)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="conditions-head">
+                <h3>Conditions</h3>
+                <button id="addConditionBtn" class="ghost-btn" type="button">Add Condition</button>
+              </div>
+              <div id="conditionsContainer" class="conditions-container"></div>
+
+              <div class="rule-actions">
+                <button class="primary-btn" type="submit">Save Rule Set</button>
+                <button id="runRuleBtn" class="ghost-btn" type="button">Run Rule</button>
+                <button id="newRuleBtn" class="ghost-btn" type="button">New Rule</button>
+              </div>
+            </form>
+
+            <section class="results-panel">
+              <h3>Rule Results</h3>
+              <p id="resultSummary" class="muted">Run a rule set to view matched records.</p>
+              <div id="resultTableWrap" class="table-wrap"></div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="confirmDialog">
+    <p id="confirmMessage">Delete this field?</p>
+    <div class="dialog-actions">
+      <button id="cancelDelete" class="ghost-btn" type="button">Cancel</button>
+      <button id="confirmDelete" class="danger-btn" type="button">Delete</button>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>

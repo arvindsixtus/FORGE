@@ -1,0 +1,40 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.local/schemas/patient-info.schema.json",
+  "title": "PatientInfo",
+  "type": "object",
+  "required": ["patientId", "firstName", "lastName", "dateOfBirth", "gender", "active"],
+  "properties": {
+    "patientId": { "type": "string", "minLength": 1 },
+    "memberId": { "type": "string" },
+    "firstName": { "type": "string", "minLength": 1 },
+    "lastName": { "type": "string", "minLength": 1 },
+    "dateOfBirth": { "type": "string", "format": "date" },
+    "gender": { "type": "string", "enum": ["female", "male", "other", "unknown"] },
+    "phone": { "type": "string" },
+    "email": { "type": "string", "format": "email" },
+    "address": {
+      "type": "object",
+      "properties": {
+        "line1": { "type": "string" },
+        "line2": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "zip": { "type": "string" },
+        "country": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "primaryCareProviderId": { "type": "string" },
+    "payerId": { "type": "string" },
+    "planId": { "type": "string" },
+    "enrollmentStartDate": { "type": "string", "format": "date" },
+    "enrollmentEndDate": { "type": "string", "format": "date" },
+    "active": { "type": "boolean" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

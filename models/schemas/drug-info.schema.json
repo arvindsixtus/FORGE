@@ -1,0 +1,21 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.local/schemas/drug-info.schema.json",
+  "title": "DrugInfo",
+  "type": "object",
+  "required": ["drugId", "codeSystem", "code", "genericName"],
+  "properties": {
+    "drugId": { "type": "string", "minLength": 1 },
+    "codeSystem": { "type": "string" },
+    "code": { "type": "string", "minLength": 1 },
+    "genericName": { "type": "string", "minLength": 1 },
+    "brandName": { "type": "string" },
+    "therapeuticClass": { "type": "string" },
+    "route": { "type": "string" },
+    "strength": { "type": "string" },
+    "form": { "type": "string" },
+    "maintenanceDrug": { "type": "boolean" },
+    "controlledSubstanceSchedule": { "type": "string", "enum": ["I", "II", "III", "IV", "V", "none"] }
+  },
+  "additionalProperties": false
+}

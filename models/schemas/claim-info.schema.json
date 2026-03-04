@@ -1,0 +1,70 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.local/schemas/claim-info.schema.json",
+  "title": "ClaimInfo",
+  "type": "object",
+  "required": ["claimId", "patientId", "claimType", "claimStatus", "serviceStartDate"],
+  "properties": {
+    "claimId": { "type": "string", "minLength": 1 },
+    "patientId": { "type": "string", "minLength": 1 },
+    "memberId": { "type": "string" },
+    "claimType": { "type": "string", "enum": ["medical", "pharmacy"] },
+    "claimStatus": { "type": "string", "enum": ["submitted", "adjudicated", "denied", "paid", "reversed"] },
+    "payerId": { "type": "string" },
+    "providerId": { "type": "string" },
+    "facilityId": { "type": "string" },
+    "serviceStartDate": { "type": "string", "format": "date" },
+    "serviceEndDate": { "type": "string", "format": "date" },
+    "receivedDate": { "type": "string", "format": "date" },
+    "adjudicationDate": { "type": "string", "format": "date" },
+    "diagnosisCodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["system", "code"],
+        "properties": {
+          "system": { "type": "string" },
+          "code": { "type": "string" },
+          "description": { "type": "string" },
+          "primary": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "serviceLines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lineNumber"],
+        "properties": {
+          "lineNumber": { "type": "integer", "minimum": 1 },
+          "procedureCode": {
+            "type": "object",
+            "required": ["system", "code"],
+            "properties": {
+              "system": { "type": "string" },
+              "code": { "type": "string" },
+              "description": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "revenueCode": { "type": "string" },
+          "placeOfService": { "type": "string" },
+          "quantity": { "type": "number", "minimum": 0 },
+          "billedAmount": { "type": "number", "minimum": 0 },
+          "allowedAmount": { "type": "number", "minimum": 0 },
+          "paidAmount": { "type": "number", "minimum": 0 },
+          "diagnosisPointers": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "totalBilledAmount": { "type": "number", "minimum": 0 },
+    "totalAllowedAmount": { "type": "number", "minimum": 0 },
+    "totalPaidAmount": { "type": "number", "minimum": 0 }
+  },
+  "additionalProperties": false
+}
